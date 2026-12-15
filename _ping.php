@@ -969,10 +969,10 @@ class ElasticsearchChecker extends Checker {
           'errno' => curl_errno($ch),
           'errstr' => curl_error($ch),
         ];
-        curl_close($ch);
+        unset($ch);
         continue;
       }
-      curl_close($ch);
+      unset($ch);
 
       $data = json_decode($json);
       if (empty($data)) {
